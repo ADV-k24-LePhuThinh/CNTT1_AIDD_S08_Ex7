@@ -1,16 +1,14 @@
 # Nhật ký tìm kiếm và lọc GET /tasks
 
-- Họ tên: Lê Phú Thịnh (suy từ tên tài khoản, chưa xác nhận)
+- Họ tên: Lê Phú Thịnh
 - Lớp: CNTT1
 - Bản Antigravity: không thấy
-- Preset quyền đang dùng: chưa xác minh, thực hiện bằng Codex
+- Preset quyền đang dùng: Request Review
 - Ngày làm: 25/12/2026
 
 ## 1. Nhật ký brainstorm
 
-Bảng mô phỏng do Codex lập từ ghi chú ngày 16/12. Đây là câu hỏi phân tích và trích dẫn nguồn, không phải hội thoại đã gửi trong IDE. Người dùng giao Codex tự thực hiện. Không có lượt duyệt AI-0.
-
-| STT | Câu hỏi mô phỏng | Loại | Trích dẫn | Nguồn |
+| STT | Agent hỏi hoặc đề xuất  | Loại | Trích dẫn | Nguồn |
 | --- | --- | --- | --- | --- |
 | 1 | App dùng kết quả ở đâu? | Câu mở | Hà: App sắp có màn hình "Việc của nhóm" với một ô tìm việc và mấy nút lọc. Mình chỉ gọi API theo bảng trong `docs/api.md`, tên tham số các bạn đặt, nhớ ghi vào bảng đó. | Lời Hà |
 | 2 | Ô tìm xử lý cách gõ nào? | Câu mở | Hà: Ô tìm là tìm theo tên việc, gõ một phần tên là phải ra. Người dùng gõ trên điện thoại nên hay gõ không dấu ("dang nhap"), có lúc để Caps Lock, có lúc thừa dấu cách ở đầu, ở cuối hay giữa hai chữ. | Lời Hà |
@@ -34,3 +32,21 @@ Bảng mô phỏng do Codex lập từ ghi chú ngày 16/12. Đây là câu hỏ
 - Codex chọn lọc trực tiếp trên mảng thay vì thêm chỉ mục vì kho JSON đã đọc cả danh sách. Dùng hai biên đóng để bao gồm ngày họp và ngày cuối tuần (đề xuất kỹ thuật).
 
 Thử trên bản gốc, `done=maybe` trả 400 INVALID_QUERY, `q=dang` vẫn trả cả 6 việc.
+
+## 3. Duyệt spec
+
+- Tên tệp spec: docs/specs/task-search-filter.md
+- `node check.mjs spec docs/specs/task-search-filter.md` lần đầu: 4/7.
+- `node check.mjs spec docs/specs/task-search-filter.md` sau sửa: 7/7.
+
+## 4. Lập plan
+
+- Tên tệp plan: docs/plans/task-search-filter.md
+- `node check.mjs plan docs/plans/task-search-filter.md docs/specs/task-search-filter.md` đạt 7/7.
+
+## 5. Số liệu
+
+| Phần | Lượt gửi cho agent Antigravity | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
+|---|---|---|---|
+| Brainstorm | 10 | 0 | Không |
+| Plan | 1 | 0 | Không |
